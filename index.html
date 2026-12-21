@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="가구 포장 치수와 현관문, 승강기 실측 치수로 직선 반입 여유를 비교하는 무료 도구입니다.">
+<title>가구 반입 치수 체크</title>
+<style>
+:root{color-scheme:light;--ink:#172b27;--muted:#49655f;--paper:#f0f5f2;--line:#c9d8d1;--white:#fff;--accent:#075c4a;--focus:#0864c6}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.55 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:68rem;margin:auto;padding:clamp(1rem,4vw,3rem)}header{background:#123b33;color:#f5fff9;padding:clamp(1.35rem,5vw,3.5rem);border-radius:1.25rem;overflow:hidden;position:relative}header h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.13;letter-spacing:-.05em;margin:.4rem 0 .8rem}header p{margin:0;color:#dcf2e6;max-width:34rem}.eyebrow{font-size:.875rem;letter-spacing:.06em;color:#aef0ca;font-weight:700}.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.1rem;margin-top:1.1rem;align-items:start}.panel{background:var(--white);padding:clamp(1rem,3vw,1.55rem);border:1px solid var(--line);border-radius:1.15rem}.panel + .panel{margin-top:1rem}h2{font-size:1.3rem;letter-spacing:-.03em;margin:0 0 .45rem}h3{font-size:1.03rem;margin:1rem 0 .35rem}.note{font-size:.9rem;color:var(--muted);margin:.3rem 0 .8rem}.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.55rem;margin-bottom:.8rem}.grid label{grid-column:span 2;display:block;font-size:.875rem;font-weight:700}.grid.two label{grid-column:span 3}.input{position:relative;display:block;margin-top:.2rem}input{font:inherit;font-size:1rem;background:#f7faf8;color:var(--ink);width:100%;min-height:46px;padding:.55rem 2.1rem .55rem .65rem;border:1px solid var(--line);border-radius:.55rem;appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.input b{font-size:.875rem;font-weight:500;color:var(--muted);position:absolute;right:.55rem;top:50%;transform:translateY(-50%);pointer-events:none}input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}.actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}button{background:var(--accent);color:white;border:1px solid transparent;border-radius:.6rem;padding:.65rem .9rem;min-height:44px;font:inherit;font-weight:700;cursor:pointer}button.secondary{background:white;color:var(--accent);border-color:var(--line)}button:hover{filter:brightness(.92)}.status{background:#e9f1ee;padding:1rem;border-radius:.8rem;border:1px solid transparent;margin:0}.status.fit{background:#dcf5e6;border-color:#8bcfa5}.status.tight{background:#fff3d8;border-color:#dec486}.status.blocked{background:#fce9e8;border-color:#e5aaa4}.status p{margin:.25rem 0 0}.score{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;border-bottom:1px solid #e3ebe7;padding:.43rem 0}.score span:last-child{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.loss{color:#972c26}.tight-value{color:#875900}.orientation{font-size:.9rem;color:var(--muted);margin:.8rem 0 .2rem}details{margin-top:1rem;font-size:.9rem}summary{cursor:pointer;font-weight:700;color:var(--accent)}ul{padding-left:1.2rem;margin:.4rem 0 0}.measure{display:block;max-width:14rem;font-weight:700;font-size:.875rem}.footer{margin:1.1rem 0 .5rem;color:var(--muted);font-size:.9rem}@media(max-width:760px){.layout{grid-template-columns:1fr}main{padding:.85rem}header{border-radius:1rem}}@media(max-width:350px){.grid{gap:.35rem}.panel{padding:.8rem}input{padding-left:.4rem;padding-right:1.8rem}.input b{right:.35rem}}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body><main>
+<header><div class="eyebrow">이사 · 가구 배송</div><h1>가구 반입 치수 체크</h1><p>가구 포장이 현관과 승강기에 들어갈까요? 실측값을 넣으면 가구를 세운 채 직선으로 넣을 때의 여유를 비교합니다.</p></header>
+<div class="layout">
+<form id="fit-form" class="panel">
+<h2>치수 입력</h2><p class="note">단위는 cm입니다. 포장·돌출 부분까지 포함하고, 문은 실제로 열린 안쪽 폭과 높이를 재세요.</p>
+<div id="inputs"></div>
+<h3>최소 여유</h3><label class="measure">각 치수에서 확보할 여유<span class="input"><input type="number" inputmode="decimal" min="0" max="30" step=".1" name="buffer" value="3" required><b>cm</b></span></label>
+<p class="note">기본 3 cm는 안전 기준이 아닌 비교용입니다. 좌우 각각이 아니라 전체 폭의 차이입니다.</p>
+<div class="actions"><button type="submit">반입 치수 확인</button><button id="sample" class="secondary" type="button">예시 입력</button><button class="secondary" type="reset">초기화</button></div>
+</form>
+<div><section class="panel" id="result" aria-label="치수 비교 결과"><div id="report" aria-live="polite"><div class="status"><strong>치수를 입력해 주세요</strong><p>어디가 가장 빠듯한지, 포장을 어느 쪽으로 넣을 때 여유가 있는지 알려드려요.</p></div></div></section>
+<section class="panel"><h2>반입 전 꼭 확인하세요</h2><ul><li>출입구 앞 복도와 회전 공간, 계단, 난간, 손잡이 돌출은 계산하지 않아요.</li><li>기울이기·세워 돌리기·대각선 반입 또는 포장 제거는 계산하지 않아요. 포장 높이는 두 방향 모두 그대로입니다.</li><li>여유가 충분해 보여도 실제 반입을 보장하지 않습니다. 문턱과 바닥 단차까지 재고 기사님 또는 관리실에 확인하세요.</li></ul></section></div>
+</div><p class="footer">입력값은 이 화면에서만 계산합니다. 서버에 전송하거나 저장하지 않습니다.</p>
+</main>
+<script>
+function evaluate(values){
+  const {fw,fd,fh,dw,dh,ew,eh,cw,cd,ch,buffer}=values;
+  const gates=[
+    ["현관문 폭","dw",dw,"w"],["현관문 높이","dh",dh,"h"],
+    ["승강기 문 폭","ew",ew,"w"],["승강기 문 높이","eh",eh,"h"],
+    ["승강기 내부 폭","cw",cw,"w"],["승강기 내부 깊이","cd",cd,"d"],["승강기 내부 높이","ch",ch,"h"]
+  ];
+  const round=(x)=>Math.round((x+Number.EPSILON)*100)/100;
+  const orientations=[
+    {name:"포장 폭을 문과 나란히",w:fw,d:fd,h:fh},
+    {name:"포장 깊이를 문과 나란히",w:fd,d:fw,h:fh}
+  ].map(o=>{
+    const checks=gates.map(([label,key,max,axis])=>({label,key,spare:round(max-o[axis])}));
+    return {...o,checks,min:Math.min(...checks.map(c=>c.spare))};
+  });
+  const preferred=orientations.reduce((a,b)=>a.min>=b.min?a:b);
+  const status=preferred.min<0?"blocked":preferred.min===0||preferred.min<buffer?"tight":"fit";
+  return {orientations,preferred,status};
+}
+if(typeof module!=="undefined")module.exports={evaluate};
+const sections=[
+  ["가구 포장",[["fw","폭","85"],["fd","깊이","72"],["fh","높이","183"]]],
+  ["현관문 유효 치수",[["dw","폭","88"],["dh","높이","200"]]],
+  ["승강기 문 유효 치수",[["ew","폭","80"],["eh","높이","200"]]],
+  ["승강기 내부 치수",[["cw","폭","110"],["cd","깊이","135"],["ch","높이","220"]]]
+];
+const form=document.getElementById("fit-form");
+const report=document.getElementById("report");
+document.getElementById("inputs").innerHTML=sections.map(([label,fields],i)=>`<section aria-labelledby="group-${i}"><h3 id="group-${i}">${label}</h3><div class="grid ${fields.length===2?"two":""}">${fields.map(([key,dimension,placeholder])=>`<label>${dimension}<span class="input"><input name="${key}" aria-label="${label} ${dimension}, 센티미터" type="number" inputmode="decimal" min=".1" max="2000" step=".1" placeholder="${placeholder}" required><b>cm</b></span></label>`).join("")}</div></section>`).join("");
+const numbers=new Intl.NumberFormat("ko",{maximumFractionDigits:2});
+const pretty=(x)=>`${x>0?"+":x<0?"−":""}${numbers.format(Math.abs(x))} cm`;
+const placeholder=report.innerHTML;
+const resultText={
+  fit:["입력한 기준으로 직선 반입 여유 있음","두 방향 중 여유가 큰 방향입니다. 실제 반입 전에는 복도와 회전 공간을 확인하세요."],
+  tight:["여유가 부족해 현장 확인 권장","치수는 들어맞지만 여유가 없거나 설정한 기준보다 좁습니다. 재측정하고 배송 기사님과 상의하세요."],
+  blocked:["두 방향 모두 직선 반입 어려움","입력 치수에서 넘치는 곳이 있습니다. 다른 경로나 포장 제거 여부를 배송 기사님에게 확인하세요."]
+};
+function show(event){
+  event.preventDefault();
+  const values=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,Number(v)]));
+  const {orientations,preferred,status}=evaluate(values);
+  const [title,copy]=resultText[status];
+  const row=(c)=>`<div class="score"><span>${c.label}</span><span class="${c.spare<0?"loss":c.spare===0||c.spare<values.buffer?"tight-value":""}">${pretty(c.spare)}</span></div>`;
+  const critical=preferred.checks.filter(c=>c.spare===preferred.min).map(c=>c.label).join(" · ");
+  report.innerHTML=`<div class="status ${status}" tabindex="-1"><strong>${title}</strong><p>${copy}</p><p><b>가장 빠듯한 곳:</b> ${critical} (${pretty(preferred.min)})</p></div><p class="orientation"><strong>${preferred.name}</strong> · 문과 승강기에 같은 방향으로 진입하는 경우</p>${preferred.checks.map(row).join("")}<details><summary>다른 방향 비교</summary>${orientations.filter(o=>o!==preferred).map(o=>`<p class="orientation"><strong>${o.name}</strong></p>${o.checks.map(row).join("")}`).join("")}</details>`;
+  report.querySelector(".status").focus();
+}
+form.addEventListener("submit",show);
+form.addEventListener("reset",()=>{report.innerHTML=placeholder});
+form.addEventListener("input",()=>{if(report.innerHTML!==placeholder)report.innerHTML=placeholder});
+document.getElementById("sample").addEventListener("click",()=>{
+  sections.forEach(([,fields])=>fields.forEach(([key,,example])=>{form.elements[key].value=example}));
+  form.elements.buffer.value=3;
+  form.requestSubmit();
+});
+</script>
+</body></html>
